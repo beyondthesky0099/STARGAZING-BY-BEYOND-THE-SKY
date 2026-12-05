@@ -8,17 +8,17 @@ stargazinghyderabad.com stays the guide and events site; this domain is just for
 - Calendar shows the Moon phase for every night and marks dark sky nights and meteor shower nights.
 - Geminids meteor night only allows 12, 13 and 14 Dec 2026 and hides itself after 14 Dec.
 - School program asks for Adityayan, Gaganyaan or Chandrayaan.
-- Requests are emailed to beyondthesky0099@gmail.com through FormSubmit. If sending fails, the visitor gets a WhatsApp button with all the details filled in.
+- The last button opens WhatsApp to +91 99632 81287 with every booking detail and the reference filled in. The visitor just presses send. Nothing is emailed or stored anywhere else.
 - Link straight to a session: `https://stargazinghyderabad.in/?session=school` (ids: geminids, private, school, event, sun, other).
 
 ## Files
 - `index.html`: the booking page
 - `css/style.css`: all styles (brand kit colours and fonts)
-- `js/booking.js`: the wizard. **Phone, inbox and the session list are at the top (`CONFIG` and `SESSIONS`).** Add a future event by copying the Geminids entry and changing `until` and `dates`.
+- `js/booking.js`: the wizard. **The WhatsApp number and the session list are at the top (`CONFIG` and `SESSIONS`).** Add a future event by copying the Geminids entry and changing `until` and `dates`.
 - `404.html`, `robots.txt`, `sitemap.xml`, `.htaccess` (Hostinger: HTTPS and non www redirect), `CNAME` (only for GitHub Pages)
 
 ## Before going live
-1. Activate FormSubmit: send one test booking. FormSubmit emails an activation link to beyondthesky0099@gmail.com. Click it once; every request after that arrives as an email.
+1. Send one test booking from your phone and check the message arrives on the club WhatsApp.
 2. Check the promises you will be held to: "Cloudy night? We move your session" and "Reply within a day".
 
 ## Deploy on Hostinger

@@ -1,8 +1,7 @@
 /* stargazinghyderabad.in : booking wizard.
-   Edit CONFIG to change the WhatsApp number, the inbox or the sessions on offer. */
+   Bookings are sent to WhatsApp. Edit CONFIG for the number and SESSIONS for what is on offer. */
 const CONFIG = {
   whatsapp: '919963281287',               // country code + number, no "+" or spaces
-  inbox: 'beyondthesky0099@gmail.com',    // requests are emailed here through FormSubmit
   phoneLabel: '+91 99632 81287',
   daysAhead: 150,                         // how far ahead people can book
   minDaysAhead: 1,                        // 1 = no same day bookings
@@ -226,7 +225,7 @@ function renderReview() {
     ['Talk in', d.language],
   ].filter(Boolean);
   $('#review').innerHTML = `<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
-    <p>No payment now. We confirm the plan and price with you first.</p>`;
+    <p>Next, WhatsApp opens with these details filled in. Just press send. No payment now; we confirm the plan and price with you first.</p>`;
 }
 
 /* ---------- validation + navigation ---------- */
@@ -269,7 +268,7 @@ function go(step) {
     li.classList.toggle('done', n < step && step <= 4);
   });
   $('#back').hidden = step === 1 || step === 5;
-  $('#next').textContent = step === 4 ? 'Request booking' : 'Continue';
+  $('#next').textContent = step === 4 ? 'Send booking on WhatsApp' : 'Continue';
   $('#nav').hidden = step === 5;
   if (step === 2) renderCal();
   if (step === 4) renderReview();
@@ -297,7 +296,7 @@ function makeRef() {
   const d = new Date();
   return `SH${String(d.getFullYear()).slice(2)}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${r}`;
 }
-async function submit() {
+function submit() {
   if (form._gotcha.value) return; // bot
   const d = data();
   const ref = makeRef();
@@ -315,34 +314,15 @@ async function submit() {
     d.notes && `Notes: ${d.notes}`,
   ].filter(Boolean).join('\n');
 
-  const btn = $('#next');
-  btn.disabled = true; btn.textContent = 'Sending…';
-  let sent = false;
-  try {
-    const res = await fetch(`https://formsubmit.co/ajax/${CONFIG.inbox}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        reference: ref, ...d,
-        _subject: `Booking ${ref}: ${d.session}, ${d.name} (stargazinghyderabad.in)`,
-        _template: 'table', _captcha: 'false', ...(d.email ? { _replyto: d.email } : {}),
-      }),
-    });
-    sent = res.ok;
-  } catch { sent = false; }
-  btn.disabled = false; btn.textContent = 'Request booking';
+  // Open WhatsApp right away (inside the click, so browsers do not block it)
+  const url = waLink(text);
+  const w = window.open(url, '_blank', 'noopener');
+  if (!w && /Android|iPhone|iPad/i.test(navigator.userAgent)) location.href = url;
 
-  const first = esc(d.name.split(' ')[0]);
   $('#done-ref').textContent = ref;
-  $('#done-wa').href = waLink(text);
-  if (sent) {
-    $('#done-title').textContent = `Thank you, ${d.name.split(' ')[0]}!`;
-    $('#done-text').innerHTML = `Your request is in. We will call or WhatsApp you on <b>${esc(d.phone)}</b> to confirm the plan and price. Keep your reference handy.`;
-  } else {
-    $('#done-title').textContent = 'One more tap';
-    $('#done-text').innerHTML = `${first}, we could not send the form just now. Tap the WhatsApp button below and your booking details go to us ready to send, or call ${CONFIG.phoneLabel}.`;
-    $('#done-wa').textContent = 'Send booking on WhatsApp';
-  }
+  $('#done-wa').href = url;
+  $('#done-title').textContent = `Almost done, ${d.name.split(' ')[0]}!`;
+  $('#done-text').innerHTML = `WhatsApp has opened with your booking details filled in. <b>Press send in WhatsApp</b> and we will reply to confirm the plan and price. WhatsApp did not open? Tap the green button below, or call ${CONFIG.phoneLabel}.`;
   try { localStorage.setItem('sgh-last', JSON.stringify({ name: d.name, phone: d.phone, email: d.email })); } catch {}
   if (window.gtag) window.gtag('event', 'generate_lead', { session_type: d.session });
   go(5);
