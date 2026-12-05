@@ -25,18 +25,30 @@ h2 { font-size: 2rem; margin: 0 0 .6rem; }
 .lead { color: rgba(245,247,250,.78); font-size: 1.05rem; max-width: 46ch; }
 .muted { color: var(--grey); }
 
-/* star field */
-.stars { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+/* night sky background: Milky Way photo, brand glows, live star canvas (js/bg.js), eclipse ring, horizon */
+.bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: #030405; }
+.bg > * { position: absolute; }
+.bg-mw { inset: -10%; background: url('/img/milkyway.jpg') center / cover no-repeat; opacity: .5; transform: rotate(-18deg) scale(1.15); filter: saturate(1.2) contrast(1.1);
+  -webkit-mask-image: radial-gradient(ellipse 70% 45% at 55% 50%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 70% 45% at 55% 50%, #000 30%, transparent 75%); }
+.bg-glow { inset: 0;
   background:
-    radial-gradient(1px 1px at 12% 18%, #fff8, transparent), radial-gradient(1px 1px at 72% 12%, #fff9, transparent),
-    radial-gradient(1.5px 1.5px at 38% 62%, #fff7, transparent), radial-gradient(1px 1px at 88% 48%, #fff6, transparent),
-    radial-gradient(1px 1px at 22% 84%, #fff6, transparent), radial-gradient(1.5px 1.5px at 58% 32%, #fffa, transparent),
-    radial-gradient(1px 1px at 8% 52%, #fff5, transparent), radial-gradient(1px 1px at 94% 82%, #fff7, transparent),
-    radial-gradient(900px 500px at 85% -10%, rgba(94,167,255,.10), transparent 70%),
-    radial-gradient(700px 500px at -10% 110%, rgba(255,42,26,.10), transparent 70%),
-    url('/img/milkyway.jpg') center/cover no-repeat;
-  opacity: .55; }
-.stars::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3,4,5,.55), rgba(3,4,5,.92) 60%); }
+    radial-gradient(40vw 32vw at 88% 8%, rgba(94,167,255,.20), transparent 70%),
+    radial-gradient(36vw 30vw at 6% 92%, rgba(255,42,26,.16), transparent 70%),
+    radial-gradient(28vw 22vw at 30% 20%, rgba(255,106,42,.08), transparent 70%),
+    radial-gradient(30vw 24vw at 70% 80%, rgba(120,80,255,.08), transparent 70%); }
+#sky { inset: 0; width: 100%; height: 100%; }
+.bg-ring { width: min(62vw, 760px); aspect-ratio: 1; left: -22vw; top: 50%; transform: translateY(-50%); border-radius: 50%; opacity: .5;
+  background: radial-gradient(circle, #030405 60.5%, transparent 61.5%), conic-gradient(from 200deg, #ff2a1a, #ff6a2a 25%, rgba(94,167,255,.9) 50%, #ff2a1a 75%, #ff6a2a);
+  -webkit-mask-image: radial-gradient(circle, transparent 59%, #000 61%, #000 63%, transparent 72%); mask-image: radial-gradient(circle, transparent 59%, #000 61%, #000 63%, transparent 72%);
+  filter: blur(1px) drop-shadow(0 0 40px rgba(255,42,26,.6)); animation: ring 60s linear infinite; }
+@keyframes ring { to { transform: translateY(-50%) rotate(360deg); } }
+.bg-horizon { left: 0; right: 0; bottom: 0; height: 28vh; background: linear-gradient(180deg, transparent, rgba(255,106,42,.06) 60%, rgba(193,18,31,.12)); }
+.bg-horizon::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 7vh;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80' preserveAspectRatio='none'%3E%3Cpath d='M0 80V52l40-6 30 8 50-18 40 10 30-4 60 14 40-22 50 12 30-6 70 16 40-10 60 4 50-20 40 14 30-2 60 10 50-18 40 8 60-6 50 14 40-12 60 10 50-4 40 8 30-10V80z' fill='%23020203'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat; }
+/* film grain, same as beyondthesky.in */
+body::after { content: ''; position: fixed; inset: 0; z-index: 70; pointer-events: none; opacity: .045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@media (max-width: 900px) { .bg-ring { width: 90vw; left: auto; right: -45vw; top: 18%; opacity: .35; } .bg-mw { opacity: .4; } }
 
 /* header */
 .top { display: flex; align-items: center; justify-content: space-between; padding: 1.1rem clamp(1.1rem, 4vw, 2.5rem); }
@@ -62,7 +74,7 @@ h2 { font-size: 2rem; margin: 0 0 .6rem; }
 .promises li::before { content: '✦'; color: var(--ember); margin-right: .6rem; }
 
 /* panel */
-.panel { background: rgba(10,12,20,.88); border: 1px solid var(--border); border-radius: 1rem; padding: clamp(1.2rem, 3vw, 2rem); box-shadow: 0 30px 80px rgba(0,0,0,.45); backdrop-filter: blur(10px); }
+.panel { background: rgba(8,10,18,.78); border: 1px solid var(--border); border-radius: 1rem; padding: clamp(1.2rem, 3vw, 2rem); box-shadow: 0 30px 80px rgba(0,0,0,.45); backdrop-filter: blur(10px); }
 .progress { list-style: none; margin: 0 0 1.6rem; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; }
 .progress li { display: flex; align-items: center; gap: .5rem; font-size: .82rem; color: var(--grey); padding-top: .7rem; border-top: 2px solid var(--border); cursor: default; }
 .progress li span { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 1px solid var(--border); font: 600 .72rem/1 'IBM Plex Mono', monospace; }
