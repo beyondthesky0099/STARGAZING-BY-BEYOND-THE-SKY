@@ -1,4 +1,4 @@
-/* stargazinghyderabad.in : booking wizard.
+/* stargazinghyderabad.com : booking wizard.
    Bookings are sent to WhatsApp. Edit CONFIG for the number and SESSIONS for what is on offer. */
 const CONFIG = {
   whatsapp: '919963281287',               // country code + number, no "+" or spaces
@@ -434,7 +434,7 @@ if (window.Sky) {
 /* ---------- start ---------- */
 // remember returning visitors' contact details
 try { const last = JSON.parse(localStorage.getItem('sgh-last') || 'null'); if (last) ['name', 'phone', 'email'].forEach((k) => { if (last[k]) form.elements[k].value = last[k]; }); } catch {}
-// preselect from a link: stargazinghyderabad.in/?session=school
+// preselect from a link: stargazinghyderabad.com/?session=school
 const q = new URLSearchParams(location.search).get('session');
 if (q) setSession(q);
 else $('#f-time').innerHTML = '<option>Flexible</option>';

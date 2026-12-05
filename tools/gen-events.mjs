@@ -1,4 +1,4 @@
-// Builds data/sky-events.json for stargazinghyderabad.in from beyondthesky.in's Sky Almanac engine.
+// Builds data/sky-events.json for stargazinghyderabad.com from beyondthesky.in's Sky Almanac engine.
 import { computeAlmanac } from '@/lib/almanacEngine.jsx';
 import { writeFileSync } from 'node:fs';
 const IST = 330 * 60000;

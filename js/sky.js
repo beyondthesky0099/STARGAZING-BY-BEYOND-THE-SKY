@@ -1,4 +1,4 @@
-/* stargazinghyderabad.in : sky helpers for the booking calendar.
+/* stargazinghyderabad.com : sky helpers for the booking calendar.
    - Sky events come from data/sky-events.json, made with the Sky Almanac engine of beyondthesky.in
      (tools/gen-events.mjs). Re-run that once a year.
    - Moonrise, moonset and planets are computed in the browser with astronomy-engine (MIT, Don Cross),

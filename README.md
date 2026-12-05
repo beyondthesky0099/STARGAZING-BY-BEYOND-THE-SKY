@@ -1,7 +1,7 @@
-# stargazinghyderabad.in
+# stargazinghyderabad.com
 
 Booking only site for Beyond The Sky. Plain HTML, CSS and JS with no build step: upload the folder contents as they are.
-stargazinghyderabad.com stays the guide and events site; this domain is just for taking bookings.
+Served by GitHub Pages from the main branch (the CNAME file holds the domain).
 
 ## How the booking works
 4 steps: Session > Date > Details > Confirm, then a thank you screen with a booking reference (for example SH261205-2CRL).
@@ -9,7 +9,7 @@ stargazinghyderabad.com stays the guide and events site; this domain is just for
 - Geminids meteor night only allows 12, 13 and 14 Dec 2026 and hides itself after 14 Dec.
 - School program asks for Adityayan, Gaganyaan or Chandrayaan.
 - The last button opens WhatsApp to +91 99632 81287 with every booking detail and the reference filled in. The visitor just presses send. Nothing is emailed or stored anywhere else.
-- Link straight to a session: `https://stargazinghyderabad.in/?session=school` (ids: geminids, private, school, event, sun, other).
+- Link straight to a session: `https://stargazinghyderabad.com/?session=school` (ids: geminids, private, school, event, sun, other).
 
 ## Sky features
 - **Cloud forecast**: the next 7 days on the calendar get a dot (green clear, amber partly cloudy, grey cloudy) for 7 to 11 PM over Hyderabad, from Open-Meteo (free, no key). Picking a date shows the cloud percentage and rain chance.
@@ -36,8 +36,8 @@ node gen.bundle.mjs 2027 2029 data/sky-events.json
 2. Check the promises you will be held to: "Cloudy night? We move your session" and "Reply within a day".
 
 ## Deploy on Hostinger
-1. hPanel > Websites > Add website > choose stargazinghyderabad.in (or add it as an addon domain on your plan).
+1. hPanel > Websites > Add website > choose stargazinghyderabad.com (or add it as an addon domain on your plan).
 2. File Manager > public_html of that domain > upload everything in this folder (including the hidden `.htaccess`).
 3. hPanel > SSL > install the free SSL for the domain.
-4. Google Search Console: add the domain and submit `https://stargazinghyderabad.in/sitemap.xml`.
-5. Point the "Book" buttons on beyondthesky.in and stargazinghyderabad.com to `https://stargazinghyderabad.in/`.
+4. Google Search Console: add the domain and submit `https://stargazinghyderabad.com/sitemap.xml`.
+5. Point the "Book" buttons on beyondthesky.in to `https://stargazinghyderabad.com/`.
