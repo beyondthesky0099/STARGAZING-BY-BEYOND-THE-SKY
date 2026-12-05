@@ -3,13 +3,13 @@
 const CONFIG = {
   whatsapp: '919963281287',               // country code + number, no "+" or spaces
   phoneLabel: '+91 99632 81287',
-  daysAhead: 150,                         // how far ahead people can book
+  daysAhead: 400,                         // how far ahead people can book
   minDaysAhead: 1,                        // 1 = no same day bookings
 };
 
 // Sessions. "until" hides a session after that date. "dates" limits it to fixed nights.
 const SESSIONS = [
-  { id: 'geminids', ico: '☄️', name: 'Geminids meteor night', text: 'Watch the year\'s best meteor shower from our dark sky site, with telescopes between meteors.', dur: '10 PM to late night', hot: 'Limited', until: '2026-12-14', dates: ['2026-12-12', '2026-12-13', '2026-12-14'], where: 'Dark sky site near Bhongir', times: ['10:00 PM', '11:00 PM', 'Midnight'] },
+  { id: 'geminids', ico: '☄️', name: 'Geminids meteor night', text: 'Watch the year\'s best meteor shower from our dark sky site, with telescopes between meteors.', dur: '10 PM to late night', hot: 'Limited', until: '2026-12-15', dates: ['2026-12-13', '2026-12-14', '2026-12-15'], where: 'Dark sky site near Bhongir', times: ['10:00 PM', '11:00 PM', 'Midnight'] },
   { id: 'private', ico: '🔭', name: 'Private stargazing night', text: 'For families, friends, couples and birthdays. Moon, planets and star clusters through our telescopes.', dur: 'About 2 hours', times: ['6:30 PM', '7:00 PM', '7:30 PM', '8:00 PM', '9:00 PM', '10:00 PM'] },
   { id: 'school', ico: '🏫', name: 'School program', text: 'Adityayan, Gaganyaan or Chandrayaan, planned for each standard. Up to 200 students.', dur: 'Half day to overnight', programs: true, times: ['9:00 AM', '10:00 AM', '2:00 PM', '3:00 PM', '6:30 PM', '7:00 PM'], peopleNote: 'Total students and staff. We bring more telescopes and members for bigger groups.' },
   { id: 'event', ico: '✨', name: 'Community or corporate event', text: 'Gated communities, team outings, resorts and functions. Several telescopes for a crowd.', dur: '2 to 4 hours', times: ['6:30 PM', '7:00 PM', '7:30 PM', '8:00 PM', '9:00 PM'], peopleNote: 'A rough guest count is fine.' },
@@ -25,6 +25,7 @@ const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate(
 const parseISO = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const EV_ICO = { meteor: '☄️', eclipse: '🌘', planet: '🪐', moon: '🌕' };
 const nice = (s) => { const d = parseISO(s); return `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`; };
 const waLink = (text) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -60,7 +61,7 @@ function moonAdvice(m) {
 
 /* ---------- state ---------- */
 const form = $('#book');
-const state = { step: 1, session: null, program: '', date: '', time: '', flexible: false };
+const state = { step: 1, session: null, program: '', date: '', time: '', flexible: false, event: null };
 const today = new Date(); today.setHours(0, 0, 0, 0);
 const minDate = new Date(today); minDate.setDate(minDate.getDate() + CONFIG.minDaysAhead);
 const maxDate = new Date(today); maxDate.setDate(maxDate.getDate() + CONFIG.daysAhead);
@@ -68,6 +69,9 @@ let calMonth = new Date(minDate.getFullYear(), minDate.getMonth(), 1);
 
 const activeSessions = SESSIONS.filter((s) => !s.until || parseISO(s.until) >= today);
 const eventDates = new Set(activeSessions.filter((s) => s.dates).flatMap((s) => s.dates));
+// sky events from beyondthesky.in's almanac (js/sky.js), by evening date
+const skyByNight = new Map();
+let forecast = {};
 
 /* ---------- step 1: sessions ---------- */
 $('#sessions').innerHTML = activeSessions.map((s) => `
@@ -147,11 +151,14 @@ function renderCal() {
       : `linear-gradient(to right, #e8e4d6 ${lit}%, #2a2f3c ${lit}%)`;
     const cls = ['day'];
     if (mo.lit < 0.25) cls.push('dark');
-    if (eventDates.has(s)) cls.push('ev');
+    const evs = skyByNight.get(s) || [];
+    if (eventDates.has(s) || evs.length) cls.push('ev');
+    const wx = forecast[s];
+    if (wx) cls.push('wx-' + wx.kind);
     if (s === iso(today)) cls.push('today');
     if (s === state.date) cls.push('sel');
     const ok = allowed(s);
-    html += `<button type="button" class="${cls.join(' ')}" data-date="${s}" ${ok ? '' : 'disabled'} aria-label="${nice(s)}, ${mo.name}${eventDates.has(s) ? ', meteor shower night' : ''}" aria-pressed="${s === state.date}">${d}<i class="m" style="background:${bg}"></i></button>`;
+    html += `<button type="button" class="${cls.join(' ')}" data-date="${s}" ${ok ? '' : 'disabled'} aria-label="${nice(s)}, ${mo.name}${evs.length ? ', ' + evs.map((e) => e.title).join(', ') : eventDates.has(s) ? ', meteor shower night' : ''}${wx ? ', forecast ' + wx.label : ''}" aria-pressed="${s === state.date}">${d}<i class="m" style="background:${bg}"></i>${wx ? `<i class="wx" title="${wx.label} forecast"></i>` : ''}</button>`;
   }
   $('#cal-grid').innerHTML = html;
   const prev = new Date(y, m, 0), next = new Date(y, m + 1, 1);
@@ -161,14 +168,40 @@ function renderCal() {
 $('#cal-grid').addEventListener('click', (e) => {
   const b = e.target.closest('.day[data-date]');
   if (!b || b.disabled) return;
-  state.date = b.dataset.date;
-  const mo = moon(state.date);
-  let info = `<b>${nice(state.date)}</b>: ${moonAdvice(mo)}`;
-  if (eventDates.has(state.date)) info += ' Geminids meteor shower night.';
-  $('#day-info').innerHTML = info;
+  pickDate(b.dataset.date);
+});
+
+// Date chosen: show events, cloud forecast, Moon and planets for that night
+let infoToken = 0;
+function pickDate(dStr) {
+  state.date = dStr;
+  const evs = skyByNight.get(dStr) || [];
+  // an event night picked by hand also counts as the event
+  if (!state.event || state.event.night !== dStr) state.event = evs.find((x) => x.cat === 'meteor' || x.cat === 'eclipse') || evs[0] || null;
+  const mo = moon(dStr);
+  const wx = forecast[dStr];
+  const evHtml = evs.map((x) => `<div class="di-ev"><span class="di-ico" aria-hidden="true">${EV_ICO[x.cat] || '✦'}</span><span><b>${esc(x.title)}</b><small>${esc(x.note)}</small></span></div>`).join('');
+  const wxHtml = wx ? `<div class="di-row wx-${wx.kind}"><span class="di-k">Forecast</span><span><i class="wx-dot"></i>${wx.label} from 7 to 11 PM (${wx.cloud}% cloud${wx.rain >= 30 ? `, ${wx.rain}% chance of rain` : ''})</span></div>` : '';
+  const head = `<div class="di-date">${nice(dStr)}</div>${evHtml}${wxHtml}`;
+  const tail = `<a class="di-more" href="${window.Sky ? window.Sky.LINK : 'https://beyondthesky.in'}/almanac" target="_blank" rel="noopener">Full sky almanac on beyondthesky.in</a>`;
+  $('#day-info').innerHTML = `${head}<div class="di-row"><span class="di-k">Moon</span><span>${moonAdvice(mo)}</span></div><div class="di-row di-wait"><span class="di-k">Planets</span><span>Working out the sky for this night…</span></div>${tail}`;
   renderCal();
   updateSummary();
-});
+  if (!window.Sky) return;
+  const token = ++infoToken;
+  window.Sky.describe(dStr).then((n) => {
+    if (token !== infoToken) return; // a newer date was picked
+    const pl = n.planets.length
+      ? n.planets.map((p) => `<b>${p.name}</b> ${p.txt}`).join('<br>')
+      : 'No bright planets in the evening sky this night. Star clusters and nebulae take the stage.';
+    $('#day-info').innerHTML = `${head}
+      <div class="di-row"><span class="di-k">Sky</span><span>Sunset ${n.sunset}, properly dark from ${n.dark}</span></div>
+      <div class="di-row"><span class="di-k">Moon</span><span>${n.moon}</span></div>
+      <div class="di-row"><span class="di-k">Planets</span><span>${pl}</span></div>${tail}`;
+  }).catch(() => {
+    const w = $('.di-wait'); if (w) w.remove();
+  });
+}
 $$('.cal-nav').forEach((b) => b.addEventListener('click', () => {
   calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + Number(b.dataset.cal), 1);
   renderCal();
@@ -193,6 +226,7 @@ function data() {
   return {
     session: state.session ? state.session.name : '',
     program: state.program,
+    skyEvent: state.event && state.event.night === state.date && !state.flexible ? state.event.title : '',
     date: state.flexible ? `Flexible${state.date ? ` (around ${nice(state.date)})` : ''}` : (state.date ? nice(state.date) : ''),
     time: f.get('time') || '',
     people: f.get('people') || '',
@@ -219,6 +253,7 @@ function renderReview() {
   const rows = [
     ['Session', d.session + (d.program ? `, ${d.program}` : '')],
     ['Date', `${d.date}${d.time ? `, ${d.time}` : ''}`],
+    d.skyEvent && ['Sky event', d.skyEvent],
     ['Group', `${d.people} people`],
     ['Where', d.where + (d.area && d.where.startsWith('At our venue') ? `, ${d.area}` : '')],
     d.occasion && ['Occasion', d.occasion],
@@ -304,6 +339,7 @@ function submit() {
     `Booking request ${ref}`,
     `Session: ${d.session}${d.program ? `, ${d.program}` : ''}`,
     `Date: ${d.date}${d.time ? `, ${d.time}` : ''}`,
+    d.skyEvent && `Sky event: ${d.skyEvent}`,
     `Group: ${d.people} people`,
     `Where: ${d.where}${d.area ? `, ${d.area}` : ''}`,
     d.occasion && `Occasion: ${d.occasion}`,
@@ -331,13 +367,69 @@ function submit() {
 $('#again').addEventListener('click', () => {
   const keep = { name: $('#f-name').value, phone: $('#f-phone').value, email: $('#f-email').value };
   form.reset();
-  Object.assign(state, { session: null, program: '', date: '', flexible: false });
+  Object.assign(state, { session: null, program: '', date: '', flexible: false, event: null });
   Object.entries(keep).forEach(([k, v]) => (form.elements[k].value = v));
   $('#school-programs').hidden = true;
-  $('#day-info').textContent = 'Tap a date to see the Moon that night.';
+  $('#day-info').textContent = 'Tap a date to see the Moon, planets and forecast for that night.';
   toggleArea();
   go(1);
 });
+
+/* ---------- sky events strip, forecast (js/sky.js) ---------- */
+function sessionForEvent(ev) {
+  const g = activeSessions.find((x) => x.dates && x.dates.includes(ev.night));
+  if (ev.cat === 'meteor' && g) return g.id;
+  if (ev.day) return 'sun';
+  if (state.session && !state.session.dates && state.session.id !== 'sun') return state.session.id;
+  return 'private';
+}
+function bookEvent(id) {
+  const ev = [...skyByNight.values()].flat().find((x) => x.id === id);
+  if (!ev) return;
+  state.event = ev;
+  setSession(sessionForEvent(ev));
+  const d = parseISO(ev.night);
+  calMonth = new Date(d.getFullYear(), d.getMonth(), 1);
+  go(2);
+  pickDate(ev.night);
+  $('.panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function renderEvents(list) {
+  const box = $('#sky-events');
+  if (!box) return;
+  const from = iso(minDate);
+  const until = new Date(today); until.setMonth(until.getMonth() + 12);
+  const shown = list.filter((e) => e.night >= from && parseISO(e.night) <= until).slice(0, 10);
+  if (!shown.length) { box.closest('section').hidden = true; return; }
+  const VIS = { yes: 'Good from Hyderabad', partial: 'Partly visible' };
+  box.innerHTML = shown.map((e) => {
+    const d = parseISO(e.night);
+    return `<article class="ev-card ev-${e.cat}">
+      <div class="ev-date"><b>${d.getDate()}</b><span>${MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}</span></div>
+      <div class="ev-body">
+        <span class="ev-ico" aria-hidden="true">${EV_ICO[e.cat] || '✦'}</span>
+        <h3>${esc(e.title)}</h3>
+        <p>${esc(e.note)}</p>
+        <span class="ev-vis ev-vis-${e.vis}">${e.day ? 'Daytime, with solar filters' : VIS[e.vis] || ''}</span>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" data-ev="${esc(e.id)}">Book this ${e.day ? 'day' : 'night'}</button>
+    </article>`;
+  }).join('');
+  box.closest('section').hidden = false;
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-ev]'); if (b) bookEvent(b.dataset.ev); });
+
+if (window.Sky) {
+  window.Sky.loadEvents().then((list) => {
+    list.forEach((e) => { if (!skyByNight.has(e.night)) skyByNight.set(e.night, []); skyByNight.get(e.night).push(e); });
+    renderEvents(list);
+    renderCal();
+  });
+  window.Sky.loadForecast().then((wx) => { forecast = wx || {}; renderCal(); if (state.date && state.step === 2) pickDate(state.date); });
+  // warm up astronomy-engine once the page is idle
+  const warm = () => window.Sky.preload().catch(() => {});
+  if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 4000 }); else setTimeout(warm, 1500);
+}
 
 /* ---------- start ---------- */
 // remember returning visitors' contact details

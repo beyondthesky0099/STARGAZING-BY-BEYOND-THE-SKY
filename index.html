@@ -101,7 +101,7 @@
           <div class="event-banner" id="event-banner" hidden>
             <span class="tag">Limited nights</span>
             <b>Geminids meteor shower</b>
-            <span>Peak on the night of 13 to 14 Dec. Thin Moon, dark skies.</span>
+            <span>Best on the night of 14 to 15 Dec, also good 13 and 15 Dec. Thin Moon, dark skies.</span>
           </div>
 
           <div class="choices" id="sessions"><!-- filled by js --></div>
@@ -133,10 +133,14 @@
             <div class="cal-key">
               <span><i class="k dark"></i>Dark sky</span>
               <span><i class="k moon"></i>Bright Moon</span>
-              <span><i class="k ev"></i>Meteor shower</span>
+              <span><i class="k ev"></i>Sky event</span>
+              <span class="wxkey"><i class="k wxc"></i>Clear</span>
+              <span class="wxkey"><i class="k wxp"></i>Partly cloudy</span>
+              <span class="wxkey"><i class="k wxo"></i>Cloudy</span>
             </div>
           </div>
-          <div class="day-info" id="day-info" aria-live="polite">Tap a date to see the Moon that night.</div>
+          <p class="cal-note">Weather dots show the 7 day cloud forecast for 7 to 11 PM.</p>
+          <div class="day-info" id="day-info" aria-live="polite">Tap a date to see the Moon, planets and forecast for that night.</div>
           <div class="row2">
             <label class="field"><span>Start time</span>
               <select name="time" id="f-time"></select>
@@ -236,12 +240,24 @@
     </section>
   </main>
 
+  <section class="events" aria-labelledby="ev-title" hidden>
+    <div class="events-head">
+      <div>
+        <p class="eyebrow">Coming up in the sky</p>
+        <h2 id="ev-title">Book a night with something special</h2>
+      </div>
+      <p class="muted">Meteor showers, eclipses and planet nights over Hyderabad, worked out by the <a href="https://beyondthesky.in/almanac" target="_blank" rel="noopener">Beyond The Sky almanac</a>.</p>
+    </div>
+    <div class="ev-row" id="sky-events"></div>
+  </section>
+
   <footer class="foot">
     <p>Stargazing Hyderabad bookings by <a href="https://beyondthesky.in/">Beyond The Sky</a>, Hyderabad's stargazing club.
       <a href="tel:+919963281287">+91 99632 81287</a> · <a href="mailto:beyondthesky0099@gmail.com">beyondthesky0099@gmail.com</a> · <a href="https://www.instagram.com/beyondthesky_india/" target="_blank" rel="noopener">@beyondthesky_india</a></p>
     <p class="muted">© <span id="year">2026</span> Beyond The Sky · <a href="https://stargazinghyderabad.com/">Sky guides and events</a></p>
   </footer>
 
+  <script src="/js/sky.js" defer></script>
   <script src="/js/booking.js" defer></script>
 </body>
 </html>
