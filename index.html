@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Stargazing in Hyderabad | Beyond The Sky</title>
+  <meta name="description" content="Book a stargazing night, school astronomy program or telescope event in Hyderabad. Pick your session and date in under a minute. No payment needed to request." />
+  <link rel="canonical" href="https://stargazinghyderabad.in/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#030405" />
+  <meta name="geo.region" content="IN-TG" />
+  <meta name="geo.placename" content="Hyderabad" />
+  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" />
+  <link rel="stylesheet" href="/css/style.css" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Stargazing Hyderabad Bookings" />
+  <meta property="og:title" content="Book a Stargazing Night in Hyderabad" />
+  <meta property="og:description" content="Telescopes, a guide and a clear plan. Pick your session and date, and we confirm on WhatsApp." />
+  <meta property="og:url" content="https://stargazinghyderabad.in/" />
+  <meta property="og:image" content="https://stargazinghyderabad.in/img/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Beyond The Sky",
+    "description": "Stargazing nights, school astronomy programs and telescope events in and around Hyderabad.",
+    "url": "https://stargazinghyderabad.in/",
+    "image": "https://stargazinghyderabad.in/img/og-image.jpg",
+    "logo": "https://stargazinghyderabad.in/img/brand-logo.svg",
+    "telephone": "+91 9963281287",
+    "email": "beyondthesky0099@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Hyderabad", "addressRegion": "Telangana", "addressCountry": "IN" },
+    "areaServed": { "@type": "City", "name": "Hyderabad" },
+    "sameAs": ["https://beyondthesky.in/", "https://stargazinghyderabad.com/", "https://www.instagram.com/beyondthesky_india/"],
+    "potentialAction": {
+      "@type": "ReserveAction",
+      "target": "https://stargazinghyderabad.in/",
+      "result": { "@type": "Reservation", "name": "Stargazing session request" }
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="/" aria-label="Beyond The Sky bookings, home">
+      <img src="/img/brand-logo.svg" alt="Beyond The Sky" width="114" height="22" />
+      <span class="brand-sub">Bookings</span>
+    </a>
+    <div class="top-actions">
+      <a class="link-wa" data-wa="Hi! I'd like to book a stargazing session.">WhatsApp</a>
+      <button class="redtoggle" type="button" title="Red light mode for use under the stars" aria-pressed="false">Red mode</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- left: summary panel -->
+    <aside class="side" aria-label="Your booking">
+      <p class="eyebrow">Stargazing Hyderabad</p>
+      <h1>Book your night<br /><em>under the stars.</em></h1>
+      <p class="lead">Pick a session and a date. We bring the telescopes and a guide, and confirm everything with you on WhatsApp.</p>
+
+      <div class="summary" id="summary">
+        <div class="sum-row"><span>Session</span><b data-sum="session">Not chosen</b></div>
+        <div class="sum-row"><span>Date</span><b data-sum="date">Not chosen</b></div>
+        <div class="sum-row"><span>Group</span><b data-sum="group">Not chosen</b></div>
+        <div class="sum-row"><span>Where</span><b data-sum="where">Not chosen</b></div>
+      </div>
+
+      <ul class="promises">
+        <li>No payment to request a booking</li>
+        <li>Cloudy night? We move your session</li>
+        <li>Reply within a day, usually sooner</li>
+      </ul>
+    </aside>
+
+    <!-- right: the booking wizard -->
+    <section class="panel" aria-label="Booking form">
+      <ol class="progress" aria-label="Steps">
+        <li class="on" data-go="1"><span>1</span>Session</li>
+        <li data-go="2"><span>2</span>Date</li>
+        <li data-go="3"><span>3</span>Details</li>
+        <li data-go="4"><span>4</span>Confirm</li>
+      </ol>
+
+      <form id="book" novalidate>
+        <!-- STEP 1 -->
+        <fieldset class="step on" data-step="1">
+          <legend>What would you like to book?</legend>
+
+          <div class="event-banner" id="event-banner" hidden>
+            <span class="tag">Limited nights</span>
+            <b>Geminids meteor shower</b>
+            <span>Peak on the night of 13 to 14 Dec. Thin Moon, dark skies.</span>
+          </div>
+
+          <div class="choices" id="sessions"><!-- filled by js --></div>
+
+          <div class="sub" id="school-programs" hidden>
+            <p class="sub-title">Pick a school program</p>
+            <div class="chips" role="radiogroup" aria-label="School program">
+              <label class="chip"><input type="radio" name="program" value="Adityayan (day program)" /><span><b>Adityayan</b>Day program: classes by standard, DIY activities, safe Sun and sunspot viewing</span></label>
+              <label class="chip"><input type="radio" name="program" value="Gaganyaan (afternoon and night)" /><span><b>Gaganyaan</b>Afternoon plus night: everything in Adityayan, then telescopes and star maps after dark</span></label>
+              <label class="chip"><input type="radio" name="program" value="Chandrayaan (night sky)" /><span><b>Chandrayaan</b>Night sky program: telescope observing and learning to find your way around the sky</span></label>
+              <label class="chip"><input type="radio" name="program" value="Not sure, please suggest" /><span><b>Not sure</b>Tell us the classes and we suggest one</span></label>
+            </div>
+          </div>
+          <p class="err" data-err="1"></p>
+        </fieldset>
+
+        <!-- STEP 2 -->
+        <fieldset class="step" data-step="2">
+          <legend>Pick a date</legend>
+          <p class="hint">Darker Moon means fainter stars and galaxies. Bright Moon nights are great for craters and planets.</p>
+          <div class="cal">
+            <div class="cal-head">
+              <button type="button" class="cal-nav" data-cal="-1" aria-label="Previous month">‹</button>
+              <b id="cal-title"></b>
+              <button type="button" class="cal-nav" data-cal="1" aria-label="Next month">›</button>
+            </div>
+            <div class="cal-dow" aria-hidden="true"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+            <div class="cal-grid" id="cal-grid" role="grid"></div>
+            <div class="cal-key">
+              <span><i class="k dark"></i>Dark sky</span>
+              <span><i class="k moon"></i>Bright Moon</span>
+              <span><i class="k ev"></i>Meteor shower</span>
+            </div>
+          </div>
+          <div class="day-info" id="day-info" aria-live="polite">Tap a date to see the Moon that night.</div>
+          <div class="row2">
+            <label class="field"><span>Start time</span>
+              <select name="time" id="f-time"></select>
+            </label>
+            <label class="check"><input type="checkbox" name="flexible" id="f-flex" /> My date is flexible, suggest the best clear night</label>
+          </div>
+          <p class="err" data-err="2"></p>
+        </fieldset>
+
+        <!-- STEP 3 -->
+        <fieldset class="step" data-step="3">
+          <legend>Tell us about your group</legend>
+          <div class="field">
+            <span id="lbl-people">How many people?</span>
+            <div class="stepper" role="group" aria-labelledby="lbl-people">
+              <button type="button" data-step-by="-1" aria-label="Fewer">−</button>
+              <input type="number" name="people" id="f-people" min="1" max="2000" value="6" inputmode="numeric" />
+              <button type="button" data-step-by="1" aria-label="More">+</button>
+            </div>
+            <small class="muted" id="people-note"></small>
+          </div>
+
+          <div class="field">
+            <span>Where should we hold it?</span>
+            <div class="chips chips-3" role="radiogroup" aria-label="Venue">
+              <label class="chip"><input type="radio" name="where" value="At our venue (we come to you)" checked /><span><b>Your venue</b>Terrace, farmhouse, school or office</span></label>
+              <label class="chip"><input type="radio" name="where" value="Dark sky site near Bhongir" /><span><b>Dark sky site</b>Near Bhongir, about an hour away</span></label>
+              <label class="chip"><input type="radio" name="where" value="Not sure, suggest one" /><span><b>Not sure</b>We suggest the best spot</span></label>
+            </div>
+          </div>
+
+          <label class="field" id="area-field"><span>Venue area or address</span>
+            <input name="area" id="f-area" placeholder="e.g. Gachibowli, or school name and area" autocomplete="address-level3" />
+          </label>
+
+          <div class="row2">
+            <label class="field"><span>Occasion (optional)</span>
+              <select name="occasion">
+                <option value="">Choose</option>
+                <option>Family night</option>
+                <option>Birthday</option>
+                <option>Anniversary or date night</option>
+                <option>Friends get together</option>
+                <option>School or college</option>
+                <option>Team outing</option>
+                <option>Community event</option>
+                <option>Wedding or function</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label class="field"><span>Talk in</span>
+              <select name="language">
+                <option>English</option>
+                <option>Telugu</option>
+                <option>Hindi</option>
+                <option>Mix of languages</option>
+              </select>
+            </label>
+          </div>
+          <p class="err" data-err="3"></p>
+        </fieldset>
+
+        <!-- STEP 4 -->
+        <fieldset class="step" data-step="4">
+          <legend>Your contact details</legend>
+          <div class="row2">
+            <label class="field"><span>Name</span><input name="name" id="f-name" autocomplete="name" required /></label>
+            <label class="field"><span>Phone or WhatsApp</span><input name="phone" id="f-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91" required /></label>
+          </div>
+          <label class="field"><span>Email (optional)</span><input name="email" id="f-email" type="email" autocomplete="email" /></label>
+          <label class="field"><span>Anything we should know?</span><textarea name="notes" id="f-notes" rows="3" placeholder="Ages of children, parking, terrace access, special requests"></textarea></label>
+
+          <div class="review" id="review"></div>
+
+          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <p class="err" data-err="4"></p>
+        </fieldset>
+
+        <!-- DONE -->
+        <div class="step done" data-step="5" tabindex="-1">
+          <div class="done-ring" aria-hidden="true"></div>
+          <p class="eyebrow">Request received</p>
+          <h2 id="done-title">Thank you!</h2>
+          <p class="lead" id="done-text"></p>
+          <p class="ref">Booking reference <b id="done-ref"></b></p>
+          <div class="btn-row">
+            <a class="btn btn-wa" id="done-wa" target="_blank" rel="noopener">Send on WhatsApp for a faster reply</a>
+            <button class="btn btn-ghost" type="button" id="again">Book another session</button>
+          </div>
+        </div>
+
+        <div class="nav" id="nav">
+          <button type="button" class="btn btn-ghost" id="back" hidden>Back</button>
+          <button type="button" class="btn btn-primary" id="next">Continue</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Stargazing Hyderabad bookings by <a href="https://beyondthesky.in/">Beyond The Sky</a>, Hyderabad's stargazing club.
+      <a href="tel:+919963281287">+91 99632 81287</a> · <a href="mailto:beyondthesky0099@gmail.com">beyondthesky0099@gmail.com</a> · <a href="https://www.instagram.com/beyondthesky_india/" target="_blank" rel="noopener">@beyondthesky_india</a></p>
+    <p class="muted">© <span id="year">2026</span> Beyond The Sky · <a href="https://stargazinghyderabad.com/">Sky guides and events</a></p>
+  </footer>
+
+  <script src="/js/booking.js" defer></script>
+</body>
+</html>
